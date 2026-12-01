@@ -1,23 +1,26 @@
 /* ============ EDIT YOUR TEXT HERE ============ */
 const CONFIG = {
   name: "Navya Sri",
-  nickname: "Chinu",
-  notification: "Someone made this just for you…",
-  title: "To my Chinu, my Navya Sri 💖",
+  nickname: "Chinnu",
+  notification: "Your Thammudu made this just for you…",
+  title: "Happiest Birthday Akkaaaiii! 💐",
   message:
-    "You are the one person who can turn my worst day into a laugh in seconds.\n\n" +
-    "Thank you for every fight we forgot in five minutes, every secret you kept, and every time you stood by me without being asked.\n\n" +
-    "May life be as kind to you as you have been to everyone around you. Whatever you dream of, I'll be right behind you, cheering the loudest.\n\n" +
-    "I love you, always.",
-  sign: "— Your brother/sister, forever",
+    "Happiest Birthday Akkaaaiii... 🥹🫂\n" +
+    "Sorry for the late wishes 🥺 but my love for you is never late.\n\n" +
+    "May this birthday bring you endless laughter, the best version of you, the happiest life and a well-settled future. I know you will get there, Akka.\n\n" +
+    "Thank you for being there for this Thammudu all the time, in every way, with so much support. You turn my worst day into a laugh in seconds. I'm so lucky to have an Akka like you.\n\n" +
+    "And this Thammudu will always be there for you, no matter what the time is. Thank you once again, Akka. ❤️‍🔥\n\n" +
+    "HAPPIEST BIRTHDAY AKKAAAA! 🤗🐷😹",
+  sign: "— Your Thammudu, always ❤️",
   memories: [
     { icon: "😂", title: "Our endless laughs", text: "The jokes only we understand and the giggles we could never stop." },
-    { icon: "🤝", title: "Always on your side", text: "Through every up and down, you never walked alone." },
-    { icon: "🌟", title: "Your bright future", text: "You are meant for big things, and I can't wait to watch them happen." }
+    { icon: "🤝", title: "Always my support", text: "In every way, every time, you stood by this Thammudu." },
+    { icon: "🌟", title: "Your bright future", text: "Happy, settled and the best version of you. I know you will get there, Akka." }
   ],
   surpriseTitle: "One last thing…",
   surpriseText: "Close your eyes, think of your biggest dream, and tap the button.",
-  finalText: "May every wish you made come true 🌈"
+  finalText: "Sorry for the late wishes, but every wish is true. Love you, Akka! 🌈",
+  songFile: "" // optional: upload your own mp3 to the repo root, e.g. "song.mp3". Leave empty to use the built-in music box tune.
 };
 /* =============================================== */
 
@@ -56,9 +59,65 @@ function typeWish() {
   if (reduce) { el.textContent = CONFIG.message; return; }
   (function step() {
     el.textContent = CONFIG.message.slice(0, ++i);
-    if (i < CONFIG.message.length) setTimeout(step, 32);
+    if (i < CONFIG.message.length) setTimeout(step, 22);
   })();
 }
+
+
+/* ---------- Music: built-in music box (Happy Birthday tune) or your own mp3 ---------- */
+const NOTE = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, Bb4: 466.16, C5: 523.25 };
+const SONG = [
+  ["C4",.75],["C4",.25],["D4",1],["C4",1],["F4",1],["E4",2],
+  ["C4",.75],["C4",.25],["D4",1],["C4",1],["G4",1],["F4",2],
+  ["C4",.75],["C4",.25],["C5",1],["A4",1],["F4",1],["E4",1],["D4",1],
+  ["Bb4",.75],["Bb4",.25],["A4",1],["F4",1],["G4",1],["F4",2]
+];
+let actx = null, master = null, musicOn = false, audioEl = null, timer = null, idx = 0;
+function bell(freq, t) {
+  [[1, .5], [2, .18], [3, .08]].forEach(([m, g]) => {
+    const o = actx.createOscillator(), v = actx.createGain();
+    o.type = "sine"; o.frequency.value = freq * m;
+    v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .01);
+    v.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+    o.connect(v); v.connect(master); o.start(t); o.stop(t + 1.7);
+  });
+}
+function playNext() {
+  if (!musicOn) return;
+  const [n, b] = SONG[idx % SONG.length];
+  bell(NOTE[n], actx.currentTime + .02);
+  const wait = b * 560 + (idx % SONG.length === SONG.length - 1 ? 1200 : 0);
+  idx++;
+  timer = setTimeout(playNext, wait);
+}
+function startMusic() {
+  if (musicOn) return;
+  try {
+    if (CONFIG.songFile) {
+      audioEl = audioEl || Object.assign(new Audio(CONFIG.songFile), { loop: true, volume: .6 });
+      audioEl.play().catch(() => {});
+    } else {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) {
+        actx = new AC(); master = actx.createGain(); master.gain.value = .5;
+        const d = actx.createDelay(); d.delayTime.value = .32;
+        const fb = actx.createGain(); fb.gain.value = .35;
+        master.connect(actx.destination); master.connect(d); d.connect(fb); fb.connect(d); d.connect(actx.destination);
+      }
+      if (actx.state === "suspended") actx.resume();
+    }
+    musicOn = true;
+    if (!CONFIG.songFile) playNext();
+    $("#music").textContent = "🔊";
+  } catch (e) { /* audio blocked: ignore */ }
+}
+function stopMusic() {
+  musicOn = false; clearTimeout(timer);
+  if (audioEl) audioEl.pause();
+  $("#music").textContent = "🔇";
+}
+$("#music").addEventListener("click", () => (musicOn ? stopMusic() : startMusic()));
 
 /* ---------- Unlock ---------- */
 function unlock() {
@@ -66,6 +125,7 @@ function unlock() {
   $("#app").classList.remove("hidden");
   burst(innerWidth / 2, innerHeight * 0.6, 50);
   setTimeout(typeWish, 600);
+  startMusic();
 }
 $("#unlock").addEventListener("click", unlock);
 $("#lock").addEventListener("click", unlock);
@@ -86,7 +146,7 @@ $$("#dock button").forEach(b => b.addEventListener("click", () => {
 /* ---------- Surprise ---------- */
 $("#burst").addEventListener("click", () => {
   burst(innerWidth / 2, innerHeight / 2, 120);
-  $("#surTitle").textContent = "Happy always, " + CONFIG.nickname + " 💫";
+  $("#surTitle").textContent = "Love you, " + CONFIG.nickname + " Akka 💫";
   $("#surText").textContent = CONFIG.finalText;
 });
 
