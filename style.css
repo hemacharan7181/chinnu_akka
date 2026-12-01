@@ -43,8 +43,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Ro
 @keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
 h1{font-size:clamp(2rem,8vw,3rem);line-height:1.08;letter-spacing:-1px;margin-bottom:16px;font-weight:800;text-shadow:0 4px 24px rgba(255,255,255,.35)}
 h2{font-size:1.9rem;margin-bottom:12px;font-weight:700}
-#typed,#surText{font-size:1.1rem;line-height:1.65;color:rgba(255,255,255,.93);white-space:pre-line;min-height:6em}
-#sign{display:block;margin-top:18px;font-size:1rem;font-weight:600;color:var(--soft);text-align:right}
+#typed,#surText{font-size:1.1rem;line-height:1.65;color:rgba(255,255,255,.93);white-space:pre-line}
+#typed{position:relative;display:block;text-align:left}
+#ghost{visibility:hidden}#live{position:absolute;inset:0}
+#sign{display:block;margin-top:20px;font-size:1rem;font-weight:600;color:var(--soft);text-align:center}
 #memList{display:flex;flex-direction:column;gap:18px;width:min(94vw,560px);margin:auto}
 .mem{padding:22px 24px;display:flex;gap:16px;align-items:flex-start;cursor:pointer}
 .mem .ic{font-size:2rem;flex:none}.mem b{display:block;font-size:1.15rem;margin-bottom:4px}.mem p{color:var(--soft);line-height:1.5;font-size:.98rem}
@@ -57,3 +59,10 @@ h2{font-size:1.9rem;margin-bottom:12px;font-weight:700}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 #music{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:9;width:52px;height:52px;border-radius:50%;font-size:1.4rem;color:#fff;cursor:pointer}
+h1{text-align:center}
+.photo{display:block;margin:0 auto 18px;width:min(46vw,190px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.75);
+  box-shadow:0 0 0 9px rgba(255,255,255,.16),0 18px 40px rgba(0,0,0,.35),0 0 60px rgba(255,126,182,.55);animation:bob 4s ease-in-out infinite}
+.appicon{object-fit:cover;border-radius:50%}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);margin:0 auto 20px;width:fit-content;max-width:100%}
+.seg button{border:0;background:transparent;color:#fff;padding:9px 18px;border-radius:999px;font-family:inherit;font-weight:600;font-size:.95rem;cursor:pointer;transition:background .3s}
+.seg button.on{background:rgba(255,255,255,.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
